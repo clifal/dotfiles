@@ -293,7 +293,7 @@ cp -R .claude/skill-guard ~/.claude/
 フェーズ 3 以降は `docs/agents/issue-tracker.md` が要ります。これは
 `/mattpocock-skills:setup-matt-pocock-skills` が作ります。
 
-`archify`（アーキテクチャ図の生成）は約 18 MB あるため `.gitignore` で除外し、
+`archify`（アーキテクチャ図の生成）は約 27 MB あるため `.gitignore` で除外し、
 上のコピーには含まれません。
 
 `ax` は外部の CLI に依存します。`curl -fsSL https://ax.yusuke.run/install | sh` で
@@ -307,9 +307,15 @@ Docker で静的解析だけ（`--no-llm`）を行うので、手順 5 の Colim
 初回の検査でイメージ `skillspector:2.13.2`（約 730 MB）をビルドします。
 
 判定は 3 段階です。PASS ならそのまま入れ、REVIEW は指摘を見て承認したときだけ入れ、
-BLOCK なら止めます。静的解析だけなので誤検知が多く、`ax`、`archify`、`imozuru` も BLOCK になります。
-指摘を確かめて受け入れたものは `~/.claude/skill-guard/baselines/` に baseline を作り、
-次の検査から数えません。baseline は検査した中身と SkillSpector のバージョンに紐づく
+BLOCK なら止めます。静的解析だけなので誤検知が多く、`ax`、`archify`、`imozuru`、`yomiyasu` も
+BLOCK になります。
+指摘を確かめて受け入れたものは `~/.claude/skill-guard/baselines/` の baseline に記録し、
+次の検査から数えません。baseline には `fingerprints` と `rules` の 2 種類の記録があります。
+`fingerprints` は指摘をファイルの中身ごと記録するので、ファイルが変わると同じ指摘を
+抑えられなくなります。`rules` は指摘の種類とファイルをワイルドカードで指定するので、
+版が変わっても同じ指摘を抑えます。更新のたびに出る誤検知は `rules` に書きます。
+書き方は `skill-update` の `SKILL.md` にあります。
+baseline は検査した中身と SkillSpector のバージョンに紐づく
 マシンごとの判断なので、`.gitignore` で除外しています。
 
 `settings.json` の `hooks` にある PreToolUse フックは、Claude Code が検査を通さずに

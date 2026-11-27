@@ -61,7 +61,37 @@ disable-model-invocation: true
 
 指摘を示すときは、`report` の JSON にある箇所を開いて実際のコードや文面を読み、誤検知かどうかの見立てを添える。旧バージョンから何が変わったか（`diff -rq <導入済みの場所> <新しいバージョン>`）も判断の材料として添える。静的解析だけなので誤検知が多い。逆に SkillSpector は英語以外の文面を見落としやすいので、日本語などで書かれた指示は自分で読む。
 
-baseline は、利用者が BLOCK や REVIEW の指摘を確かめたうえで受け入れると明言したときだけ作る。`guard baseline <新しいバージョン> --name <名前> --reason <理由>` を実行し、その候補の 3 をやり直す。
+baseline は、利用者が BLOCK や REVIEW の指摘を確かめたうえで受け入れると明言したときだけ作る。baseline の yaml には、指摘を抑える仕組みが 2 つある。
+
+- `fingerprints`
+  - `guard baseline <新しいバージョン> --name <名前> --reason <理由>` が、今ある指摘をすべて記録する
+  - ファイルの中身のハッシュを含むので、ファイルが変わると外れる。次の更新で同じ指摘がまた出る
+- `rules`
+  - 手で書く。`id`（指摘の種類）、`path`、`message` をワイルドカードで指定し、指定したものがすべて合う指摘を抑える
+  - ワイルドカードは fnmatch で、`*` は `/` もまたぐ。`message` は report の `finding`（一致した文字列）に当てる
+  - ファイルが変わっても効くので、版をまたいで出る誤検知はこちらに書く
+  - `guard baseline` で作り直しても残る
+
+受け入れると言われたら、`rules` の案を作って示し、採否を聞く。入れたら、その候補の 3 をやり直す。`rules` で消せない指摘が残るときだけ `guard baseline` を実行する。
+
+`rules` は範囲を狭く書く。
+
+- `id` と `path` は必ず組み合わせる
+- 本体のコードでは `message` でも絞る
+- テストや README のように、エージェントが実行も参照もしないファイルだけ、`id` と `path` で済ませる
+
+```yaml
+rules:
+  - id: "PE3"
+    path: "tests/*"
+    reason: "テストの攻撃入力"
+  - id: "E1"
+    path: "skills/imozuru/scripts/fetch.py"
+    message: "*api.openalex.org*"
+    reason: "論文のメタデータを引く公開 API"
+```
+
+指摘が 0 件でも、解析しきれなかったファイル（出力の `incomplete:`）があると REVIEW になる。これは `rules` でも baseline でも消せないので、毎回承認で通す。
 
 ## 4. 更新する
 

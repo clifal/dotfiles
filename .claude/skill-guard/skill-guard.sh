@@ -8,7 +8,8 @@
 #                                                前に検査を通した記録があれば差分だけを検査する
 #   skill-guard.sh approve <report.json>         利用者が承認した REVIEW にトークンを出す
 #   skill-guard.sh baseline <dir> --name <name> --reason <text>
-#                                                今ある指摘を受け入れる baseline を作る
+#                                                今ある指摘を受け入れる baseline を作る。
+#                                                手で書いた rules（id と path の glob）は残す
 #   skill-guard.sh fetch-plugin <catalog> <plugin> <out>
 #                                                カタログの source からプラグインを取り出す
 #   skill-guard.sh verify <scanned> <installed>  検査した中身と入った中身を突き合わせる
@@ -205,11 +206,19 @@ cmd_baseline() {
   dir=$(resolve_dir "$dir")
   ensure_docker
   ensure_image
+  command -v yq >/dev/null || die "yq が無い（手で書いた rules を引き継ぐのに使う）"
+  local out="$GUARD_DIR/baselines/$name.yaml" tmp=".$name.new.yaml"
   mkdir -p "$GUARD_DIR/baselines"
   docker run --rm --user "$(id -u):$(id -g)" -v "$dir:/scan/target:ro" -v "$GUARD_DIR/baselines:/out" \
-    "$IMAGE" baseline ./target/ -o "/out/$name.yaml" --no-llm --reason "$reason" >&2 \
-    || die "baseline の作成に失敗した"
-  echo "baseline: $GUARD_DIR/baselines/$name.yaml"
+    "$IMAGE" baseline ./target/ -o "/out/$tmp" --no-llm --reason "$reason" >&2 \
+    || { rm -f "$GUARD_DIR/baselines/$tmp"; die "baseline の作成に失敗した"; }
+  # fingerprints はファイルが変わると外れるので作り直すが、手で書いた rules は版をまたいで残す
+  if [ -f "$out" ]; then
+    RULES_FROM="$out" yq -i '.rules = (load(strenv(RULES_FROM)).rules // [])' "$GUARD_DIR/baselines/$tmp" \
+      || { rm -f "$GUARD_DIR/baselines/$tmp"; die "rules の引き継ぎに失敗した"; }
+  fi
+  mv "$GUARD_DIR/baselines/$tmp" "$out"
+  echo "baseline: $out（rules $(yq '.rules // [] | length' "$out") 件、fingerprints $(yq '.fingerprints // [] | length' "$out") 件）"
 }
 
 # 対応する source は相対パス、github、url、git-subdir。npm などは扱わない
@@ -297,5 +306,5 @@ case "${1:-}" in
   fetch-plugin) shift; cmd_fetch_plugin "$@" ;;
   verify) shift; cmd_verify "$@" ;;
   hook) shift; cmd_hook "$@" ;;
-  *) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 3 ;;
+  *) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 3 ;;
 esac
