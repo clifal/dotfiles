@@ -344,11 +344,12 @@ cp karabiner/assets/complex_modifications/windows-like-karabiner.json \
    ~/.config/karabiner/assets/complex_modifications/
 ```
 
-`karabiner.json` には 7 つのルールが有効な状態で入っているため、コピー後に
+`karabiner.json` には 10 個のルールが有効な状態で入っているため、コピー後に
 Karabiner-Elements を起動すればそのまま動作します。`Complex Modifications` から
 個別に有効・無効を切り替えたい場合は、`assets/complex_modifications/` へ置いた
 ファイルが `Add predefined rule` の一覧に `Windows-like key mappings for macOS`
-として現れます。
+として現れます。このファイルに入っているのは 7 個で、Windows App 用の 3 個は
+`karabiner.json` にだけあります。
 
 ### 10. 入力ソースとキーボードショートカット
 
@@ -436,6 +437,15 @@ npx markdownlint-cli2 --config ~/.config/markdownlint/.markdownlint-cli2.jsonc -
 - `F2` でファイル名変更
 - Chromeで `F5 → Command + R`
 
+Windows App（`com.microsoft.rdc.macos`）が前面にあるときは、次のように変わります。
+
+- Mac 内蔵キーボードの `Caps Lock` は `左Control` になる（`左Command` にはしない）
+- USB キーボードの `左Control` は変換しない
+- `Command + Space`、`かな`、`半角/全角`（Karabiner では `grave_accent_and_tilde`）で
+  `F13` を送る。`F13` は Windows 側の Google 日本語入力で IME のオン／オフに使う
+- 記号のキーを US 配列の位置へ送り直し、Windows 側で JIS キーボードの刻印どおりの
+  記号が入るようにする。Windows App のキーボードを Scancode モードにしている前提の変換
+
 ### Visual Studio Code
 
 - `Shift + Space` で入力候補を表示する
@@ -461,7 +471,8 @@ Karabiner-EventViewerで次を確認できます。
   アプリ独自のキー処理がある場合は動作が異なることがあります。
 - USBキーボードでは左Controlが左Commandになります。Windowsキーボードの
   `Ctrl + C` などを、指の位置を変えずにmacOSの `Command + C` として
-  使えるようにするためです。
+  使えるようにするためです。Windows App の中では変換せず、Windows 側で
+  そのまま `Ctrl` として使えます。
 - この変換のため、USBキーボードの左ControlではターミナルのControl+Cを
   送れません。右Controlを使ってください。
 - USBキーボードのWindowsキー、AltキーはKarabinerでは変更していません。
