@@ -220,8 +220,12 @@ cp -R .claude/skill-guard ~/.claude/
 
 `imozuru` は、知らない分野を引用と著者からたどって原文を集める調査のスキルの
 プラグインで、`extraKnownMarketplaces` に登録した `MaryCache/imozuru` から入ります。
-集めた原文は `~/research/<話題>/` に置きます。description が長く、
-常時コンテキストを約 620 トークン占めます。
+`CLAUDE.md` は技術情報を調べるときに `imozuru:imozuru` を使うよう指示しています。
+`software-compare` と `software-guide` は調査の手順で imozuru を使い、`research-plan` が
+作る依頼書も imozuru で調べるよう指定します。原文の置き場は既定で
+`~/research/<話題>/` ですが、この 3 つのスキルでは出力先の中に置きます。
+調査結果の `findings.md` と `research-notes.md` には、一次情報源で確かめた事実だけを
+書きます。imozuru の description は長く、常時コンテキストを約 620 トークン占めます。
 
 プラグインのスキルは、取り込むと上流の更新が届かず自作スキルとの区別も付かなく
 なるため、プラグインのまま使います。常時コンテキストを占める 27 スキルの description は
@@ -274,7 +278,7 @@ cp -R .claude/skill-guard ~/.claude/
 - `pair` — 開発者が手を動かす前提でペアプログラミングの相方を務める
 - `pptx-slides` — 文書から PPTX と PDF のスライドを、同梱のテンプレートの上に組む。前の版との差分の PDF も作る
 - `refine-doc` — 日本語ドキュメントを、中身を残したまま再構成する
-- `research-plan` — 調査エージェントへ渡す依頼書を 1 枚にまとめる
+- `research-plan` — imozuru で調べる前に、調査の依頼書を 1 枚にまとめる
 - `skill-install` — スキルやプラグインを、SkillSpector の検査に通してから導入する
 - `skill-update` — 導入済みのスキルとプラグインの新しいバージョンを、SkillSpector の検査に通してから更新する
 - `software-compare` — 同じ役割のソフトウェア 2〜4 個の比較ガイドと図解を、一次情報の調査から作る

@@ -1,17 +1,17 @@
 ---
 name: research-plan
-description: 調査エージェントに渡す依頼書（plan.md）を research/TEMPLATE.md から作る。「〜について調べたい」と調査を始める前や、調査計画・リサーチブリーフを用意したいときに使う。調査の実行そのものには使わない。
+description: imozuru で調べる前に、調査の依頼書（plan.md）を research/TEMPLATE.md から作る。「〜について調べたい」と調査を始める前や、調査計画・リサーチブリーフを用意したいときに使う。調査の実行そのものには使わない。
 ---
 
 # リサーチ依頼書の作成
 
-調査を実行する前に、何を調べ、何を調べないかを 1 枚の `plan.md` に確定させる。背景エージェントは会話の文脈を引き継がないため、依頼書だけで作業が完結する状態にする。
+調査を実行する前に、何を調べ、何を調べないかを 1 枚の `plan.md` に確定させる。依頼書は imozuru の問いと調査の論点のもとになり、あとで別の会話から追加調査を始めるときや `spec-doc` も読む。会話の文脈が無くても、依頼書だけで作業が完結する状態にする。
 
 テンプレート本体と各欄の意味は `TEMPLATE.md` にある。ここでは埋め方を扱う。
 
 ## ステップ1 — テンプレートの確保とトピック ID
 
-1. 作業ディレクトリの `research/TEMPLATE.md` と `research/FINDINGS_TEMPLATE.md` を読む。プロジェクト側のカスタマイズを優先するためで、無いほうはこの skill の同名ファイルをそこへコピーしてから読む。調査エージェントは依頼書から `research/FINDINGS_TEMPLATE.md` を参照するので、2 つとも揃える。
+1. 作業ディレクトリの `research/TEMPLATE.md` と `research/FINDINGS_TEMPLATE.md` を読む。プロジェクト側のカスタマイズを優先するためで、無いほうはこの skill の同名ファイルをそこへコピーしてから読む。imozuru で調べたあと、依頼書に従って findings.md を書くときに `research/FINDINGS_TEMPLATE.md` を参照するので、2 つとも揃える。
 2. トピック ID を英小文字ケバブケース 3 語程度で 1 つ提案し、ユーザーの確認を取る。
 3. `research/<topic>/` が既にあれば、`plan.md` と `findings.md` を読む。`brief.md` は `plan.md` の旧名なので、あれば読み、書き出しは `plan.md` へ行って `brief.md` は残す。既存トピックの追加調査は既存 `plan.md` への追記で足りることが多いので、新規と追記のどちらにするかをユーザーに確認する。
 
@@ -64,7 +64,7 @@ description: 調査エージェントに渡す依頼書（plan.md）を research
 
 書き出したパスと、起動方法をユーザーに伝える。
 
-- 単発の調査 → `mattpocock-skills:research`（`mattpocock-skills` プラグインの skill）。`research/<topic>/plan.md に従って調査して` で起動する
-- 調査結果を受け取った後の仕上げ（保存、規約の確認、refine-doc）は `FINDINGS_TEMPLATE.md` の「書き上げ後の仕上げ」にある。起動時にユーザーへこの手順も伝える
+- 調査 → `imozuru:imozuru`（`imozuru` プラグインの skill）。`research/<topic>/plan.md に従って imozuru で調べて` で起動する。手順は依頼書の 11 章にあり、imozuru が止めたあと findings.md まで書く
+- findings.md を書いた後の仕上げ（規約の確認、refine-doc）は `FINDINGS_TEMPLATE.md` の「書き上げ後の仕上げ」にある。起動時にユーザーへこの手順も伝える
 
 この skill の仕事は依頼書を書き終えるところまでで、調査は別の skill が担う。書き終えたら止まり、起動するかをユーザーに確認する。

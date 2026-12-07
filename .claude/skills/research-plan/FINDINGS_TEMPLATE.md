@@ -1,6 +1,6 @@
 # 調査結果テンプレート
 
-Research 系 skill の背景エージェントが `research/<topic>/findings.md` を書くときの雛形。依頼書（plan.md）の 8 章から参照される。依頼書 8 章に個別の指定があれば、そちらを優先する。
+imozuru が原文を集めて止めたあと、`research/<topic>/findings.md` を書くときの雛形。依頼書（plan.md）の 8 章から参照される。依頼書 8 章に個別の指定があれば、そちらを優先する。
 
 ## 構成の規約
 
@@ -48,6 +48,7 @@ Research 系 skill の背景エージェントが `research/<topic>/findings.md`
 調べ方の記録は `research/<topic>/method.md` に分け、findings.md には書かない。findings.md の読み手は結果を使う人で、調べ方は要らない。method.md は調査をやり直すときや、結果の信頼性を確かめるときに読む。
 
 - 依頼書のパス、調査日、調査深度
+- imozuru のたどった経過と取得の記録は `log.md` と `fetch-log.jsonl` にあるので、場所だけを書く
 - 対象バージョンの選び方（例: GitHub Releases からプレリリースを除いた最新）
 - 取得手段（使った CLI、API、行番号の基準にしたタグ）
 - 依頼者に判断を仰いだ事項と決定日
@@ -73,19 +74,18 @@ Research 系 skill の背景エージェントが `research/<topic>/findings.md`
 
 ## 書き上げ後の仕上げ
 
-背景エージェントの報告を受け取った親エージェントが行う。
+findings.md、method.md、unresolved.md を書き終えたら行う。
 
-1. 背景エージェントがファイルを書けずに本文を返した場合は、その本文をそのまま `findings.md`、`method.md`、`unresolved.md` に保存する。
-2. 上の規約を満たしているか確かめる。method.md と unresolved.md が書かれているかも確かめる。次の 6 点は機械的に探せる。
+1. 上の規約を満たしているか確かめる。method.md と unresolved.md が書かれているかも確かめる。次の 6 点は機械的に探せる。
    - 推測の語: `推測|思われ|おそらく|可能性|だろう`
    - 本文中の生の URL のうち、出典章の URL と重なるもの
    - 出典番号が初出順になっているか
    - 状態を表す語の揺れ
    - 文書そのものについての記述: `本書|依頼書|調査深度|章にある|脚注で`
    - findings.md に残った未解決の節や参照: `未解決|unresolved`
-3. `/refine-doc` を compress モードで実行し、500 字を超える節を 85〜90% に詰める。yomiyasu は refine-doc の中で実行される。出典の一覧だけの出典章は、帯に入らなくてよい。
+2. `/refine-doc` を compress モードで実行し、500 字を超える節を 85〜90% に詰める。yomiyasu は refine-doc の中で実行される。出典の一覧だけの出典章は、帯に入らなくてよい。
 
-完了条件: 3 つの手順がすべて終わり、refine-doc の完了条件（帯外の節の理由、保持域の差分 0、yomiyasu の「変えたところ」と「書き手に確かめたい点」）が満たされている。
+完了条件: 2 つの手順がすべて終わり、refine-doc の完了条件（帯外の節の理由、保持域の差分 0、yomiyasu の「変えたところ」と「書き手に確かめたい点」）が満たされている。
 
 ---
 

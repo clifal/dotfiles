@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 起動: `/spec-doc <ディレクトリ>`
 
-`<ディレクトリ>` には `research-plan` と `mattpocock-skills:research` の成果物が入っている（`research/<topic>/` を想定）。そこから、レビューして承認を取れる 3 つの文書を作る。
+`<ディレクトリ>` には `research-plan` の依頼書と、それに従って `imozuru:imozuru` で調べた成果物が入っている（`research/<topic>/` を想定）。そこから、レビューして承認を取れる 3 つの文書を作る。
 
 - `<ディレクトリ>/spec/requirements.md` — 要件定義書。何を作るか、なぜそう決めたか
 - `<ディレクトリ>/spec/design.md` — 基本設計書。どう作るか。量が多ければ `design/` へ分ける
@@ -20,7 +20,7 @@ disable-model-invocation: true
 
 ## ステップ 1 — 入力を読む
 
-ディレクトリの中身をすべて読む。3 つのファイルは役割が違う。
+ディレクトリの `plan.md`、`findings.md`（追加調査の `findings-N.md` も）、`unresolved.md` をすべて読む。3 種類のファイルは役割が違う。imozuru が書いた `map.md`、`log.md`、`sources/` などは、`findings.md` の事実を原文で確かめるときだけ開く。
 
 - `plan.md` — 1 章の目的と用途は要件定義書 1 章になる。4 章「調べなくてよいこと（こちらで決める）」が、ステップ 3 で聞く項目のもとになる
 - `findings.md` — 事実の供給源。文書に書く数値、バージョン、制約、挙動はここにあるものだけを使う
@@ -28,7 +28,7 @@ disable-model-invocation: true
 
 引数が無ければ対象ディレクトリを聞く。`spec/` が既にあれば 3 文書を読み、新規に作り直すか既存を改訂するかをユーザーに確認する。
 
-調査結果が揃っていない状態で始めると、設計書が推測で埋まる。`findings.md` が無ければ `/research-plan` と `mattpocock-skills:research` を先に通すよう伝えて止まる。
+調査結果が揃っていない状態で始めると、設計書が推測で埋まる。`findings.md` が無ければ、`/research-plan` で依頼書を作り、その 11 章に従って imozuru で調べて `findings.md` まで書くよう伝えて止まる。
 
 ## ステップ 2 — アウトラインに合意する
 

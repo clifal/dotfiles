@@ -16,11 +16,13 @@ disable-model-invocation: true
 
 `<slug>` はソフトウェア名を英小文字ケバブケースにしたもの（例: `Grafana` → `grafana`、`Apache Kafka` → `apache-kafka`）。出力先ディレクトリの既定は、作業ディレクトリ直下の `<slug>/`。ソフトウェア名が引数に無ければ、何を対象にするかだけ聞いてから始める。
 
-## 1. 調査を背景エージェントに出す
+## 1. imozuru で調べる
 
-`mattpocock-skills:research` を起動し、その手順どおり背景エージェントに調査させる。依頼文は、この skill の `research-plan.md` の `{{NAME}}`、`{{OUT_DIR}}`（出力先の絶対パス）、`{{DATE}}`（今日の日付）を埋めた全文にする。背景エージェントは会話の文脈を持たないので、依頼文を要約しない。
+この skill の `research-plan.md` を読む。`{{NAME}}` は対象、`{{OUT_DIR}}` は出力先の絶対パス、`{{DATE}}` は今日の日付に読み替える。
 
-エージェントの報告が届き、`research-notes.md` が出力先にできたらこのステップは完了。届くまでは、ステップ2の図の枠組み（色、配置、タイトル）だけ先に作ってよい。図の中身は調査結果で決まるので、報告前に埋めない。
+`imozuru:imozuru` を起動し、その手順どおり原文を集める。置き場は `<出力先>/research/` にする。調査の論点は、`research-plan.md` の「調べる項目」から作る。
+
+imozuru が `digest.html` と `report.html` を作って止めたら、続けて `research-plan.md` に従って `research-notes.md` を出力先に書く。imozuru がユーザーに返す報告と「感覚と合った？」の問いは、ステップ 6 の報告にまとめる。`research-notes.md` ができたらこのステップは完了。
 
 ## 2. 図解画像を作る
 
@@ -80,3 +82,4 @@ cd <出力先>/images && "/Applications/Google Chrome.app/Contents/MacOS/Google 
 - 作ったファイル（本文、画像、調査メモ）のリンク
 - レビューと yomiyasu で直した主な点
 - 調査メモで「未確認」のまま残った事柄
+- imozuru の報告と「感覚と合った？」の問い。答えは imozuru の手順どおり `log.md` に残す

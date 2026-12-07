@@ -1,6 +1,6 @@
 # リサーチ依頼書テンプレート
 
-Research 系 skill（`mattpocock-skills:research` など）の背景エージェントに渡す依頼書の雛形。
+`imozuru:imozuru` で調べるときの依頼書の雛形。imozuru が原文を集めて止めたあと、この依頼書に従って findings.md を書く。
 
 ## 置き場所の規約
 
@@ -10,20 +10,21 @@ research/
   FINDINGS_TEMPLATE.md         findings.md の雛形と規約
   <topic>/
     plan.md                   依頼書（このテンプレを埋めたもの）
-    findings.md                調査結果（エージェントが書く）
+    findings.md                調査結果（imozuru が止めたあとに書く）
     method.md                  調査記録（調べ方、出典の件数、検証の記録）
     unresolved.md              未解決の項目（findings.md から分ける）
     findings-2.md              追加調査の結果（差分調査ごとに連番）
+    map.md、log.md、sources/   imozuru が書く（ほかに report.html、digest.html など）
 ```
 
 `<topic>` は英小文字ケバブケース。1 トピック 1 ディレクトリ。同じトピックの追加調査は同じディレクトリに積む。
 
 ## 渡し方
 
-会話で次のように起動する。背景エージェントは会話の文脈を引き継がないため、依頼書 1 枚で自己完結させる。
+会話で次のように起動する。あとで別の会話から追加調査を始めても読めるように、依頼書 1 枚で自己完結させる。
 
 ```
-research/<topic>/plan.md に従って調査して
+research/<topic>/plan.md に従って imozuru で調べて
 ```
 
 ## 調査深度の定義
@@ -121,7 +122,7 @@ research/<topic>/plan.md に従って調査して
 - GitHub の issue / discussion / PR
 - CNCF 等の中立団体によるレポート・調査
 
-### Tier 3: 使用禁止
+### Tier 3: 手がかりのみ（一次情報源を見つけるためにたどる。出典には使わない）
 
 - まとめ記事、比較サイト
 - Qiita / Zenn / Medium などの個人解説
@@ -170,12 +171,13 @@ research/<topic>/plan.md に従って調査して
 
 <!-- 単に「不明」とだけ書くと、次回また同じ場所を掘り直す。どこまで掘ったかが残れば差分で追える。 -->
 
-## 11. エージェントへの実行指示
+## 11. 実行指示
 
-<!-- 背景エージェントは会話の文脈を持たない。この節だけで作業が完結するようにする。 -->
+<!-- 会話の文脈が無くても、この節だけで作業が完結するようにする。 -->
 
-- この依頼書を最初に通読し、5 章の問いを作業単位にする
-- 7 章の格付けに従って情報源を選ぶ。Tier 3 は使わない
-- 書き出す前に `research/FINDINGS_TEMPLATE.md` を読み、8 章とその規約に沿って `research/<topic>/findings.md`、`research/<topic>/method.md`、`research/<topic>/unresolved.md` に書き出す。ファイルを書けない環境では、3 つの本文をそのまま報告として返す
+- この依頼書を最初に通読する
+- `imozuru:imozuru` を起動し、その手順どおり原文を集める。置き場は `research/<topic>/`、問いは 1 章の目的にする。調査の論点は 5 章の RQ から作り、imozuru の論点の数に収まらなければ近い RQ を束ねる
+- imozuru が `digest.html` と `report.html` を作って止めたら、続けて `research/FINDINGS_TEMPLATE.md` を読み、8 章とその規約に沿って `research/<topic>/findings.md`、`research/<topic>/method.md`、`research/<topic>/unresolved.md` に書き出す。imozuru がユーザーに返す報告と「感覚と合った？」の問いは、3 つのファイルを書いてから返す
+- 根拠は 7 章の Tier 1 と Tier 2 から取る。`sources/` に原文が無い事実は、一次情報を直接開いて確かめる
 - 9 章の完了条件を自分で照合してから終了する
 - 依頼書の記述と実際の状況が食い違う場合は、勝手に解釈を変えず、unresolved.md に記録する
