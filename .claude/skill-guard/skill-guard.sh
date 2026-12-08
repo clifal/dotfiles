@@ -218,7 +218,7 @@ cmd_baseline() {
       || { rm -f "$GUARD_DIR/baselines/$tmp"; die "rules の引き継ぎに失敗した"; }
   fi
   mv "$GUARD_DIR/baselines/$tmp" "$out"
-  echo "baseline: $out（rules $(yq '.rules // [] | length' "$out") 件、fingerprints $(yq '.fingerprints // [] | length' "$out") 件）"
+  echo "baseline: ${out}（rules $(yq '.rules // [] | length' "$out") 件、fingerprints $(yq '.fingerprints // [] | length' "$out") 件）"
 }
 
 # 対応する source は相対パス、github、url、git-subdir。npm などは扱わない

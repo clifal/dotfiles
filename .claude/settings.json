@@ -30,7 +30,8 @@
     "genshijin@genshijin": true,
     "mattpocock-skills@claude-plugins-official": true,
     "yomiyasu@yomiyasu": true,
-    "imozuru@imozuru": true
+    "imozuru@imozuru": true,
+    "show-me@skills": true
   },
   "extraKnownMarketplaces": {
     "genshijin": {
@@ -49,6 +50,12 @@
       "source": {
         "source": "github",
         "repo": "MaryCache/imozuru"
+      }
+    },
+    "skills": {
+      "source": {
+        "source": "github",
+        "repo": "humanlayer/skills"
       }
     }
   },

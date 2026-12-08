@@ -223,6 +223,10 @@ cp -R .claude/skill-guard ~/.claude/
 調査結果の `findings.md` と `research-notes.md` には、一次情報源で確かめた事実だけを
 書きます。imozuru の description は長く、常時コンテキストを約 620 トークン占めます。
 
+`show-me` は、話題を図やコードの骨組み、HTML のページで説明するスキルのプラグインで、
+`extraKnownMarketplaces` に登録した `humanlayer/skills` から入ります。
+`disable-model-invocation: true` なので、`/show-me` と呼んだときだけ動きます。
+
 プラグインのスキルは、取り込むと上流の更新が届かず自作スキルとの区別も付かなく
 なるため、プラグインのまま使います。常時コンテキストを占める 27 スキルの description は
 約 1,650 トークンで、内訳は `claude plugin details mattpocock-skills` で見られます。
@@ -518,3 +522,6 @@ https://github.com/mattpocock/skills （MIT）の 27 スキルは `.claude/skill
 入れています。実体は `~/.claude/plugins/cache/` にあり、リポジトリには入りません。
 `dev-workflow` が渡す `grill-with-docs`、`to-spec`、`to-tickets`、`implement`、
 `code-review`、`setup-matt-pocock-skills` はここから来ます。
+
+`show-me` は <https://github.com/humanlayer/skills>（MIT）が配布元です。手順 8 の
+`enabledPlugins` にあるプラグインとして入れており、`.claude/skills/` には置きません。
