@@ -1,4 +1,3 @@
-tap "hashicorp/tap"
 # Mozilla CA certificate store
 brew "ca-certificates"
 # Get a file from an HTTP, HTTPS or FTP server
@@ -19,8 +18,6 @@ brew "poppler"
 brew "rustup"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
-# Terraform
-brew "hashicorp/tap/terraform", trusted: true
 # Terminal-based AI coding assistant
 cask "claude-code"
 # Web browser

@@ -117,8 +117,10 @@ Colima、Lima、Docker CLI、Docker Compose を入れています。この手順
 動かすためのもので、`colima start` で仮想マシンを起動してから `docker` コマンドを
 使います。
 
-バージョンはどれも `latest` を指定しており、固定していません。Node.js だけは `lts`
-です。`latest` の解決結果はキャッシュされるため、`mise install` を実行しても
+バージョンは `latest` を指定しており、固定していません。例外は Node.js と Terraform です。
+Node.js は `lts` を指定しています。Terraform は HCSEC-2026-64 を受けて `1.17.3` に
+固定しており、HashiCorp が署名鍵を入れ替えたら `latest` へ戻します。
+`latest` の解決結果はキャッシュされるため、`mise install` を実行しても
 新しいバージョンへは上がりません。更新は `mise upgrade` で取り込み、差分は `mise outdated`
 で確認します。
 
@@ -129,12 +131,6 @@ Colima、Lima、Docker CLI、Docker Compose を入れています。この手順
 このリポジトリの中でコマンドを実行すると、mise が `mise/config.toml` を未信頼の設定
 ファイルとして検出し、エラーを出します。`mise trust mise/config.toml` で信頼すると
 止まります。
-
-Terraform だけは手順 3 の Brewfile でも `hashicorp/tap/terraform` を入れています。
-PATH では `/opt/homebrew/bin` が mise の shims より先に来るため、`terraform` を
-そのまま実行すると Homebrew 側が使われます。mise 側を使いたいときは
-`mise exec terraform -- terraform ...` と書くか、`brew uninstall terraform`
-で Homebrew 側を外してください。
 
 ### 6. Git
 
@@ -261,8 +257,8 @@ cp -R .claude/skill-guard ~/.claude/
 `/advisor` から選ぶとこの値に入ります。`model` とは別に持つので、本体を変えずに
 相談先だけを切り替えられます。
 
-`effortLevel` と、`modelSettings` で指定するモデルごとの `effortLevel` は環境ごとに
-決めるため、`/env-audit` もリポジトリへ反映しません。値を上げるほど推論にかける
+`model`、`effortLevel`、`modelSettings` で指定するモデルごとの `effortLevel` は環境ごとに
+決めるため、`/env-audit` もリポジトリへ反映しません。`effortLevel` は値を上げるほど推論にかける
 手数が増え、応答は遅く、消費トークンも増えます。軽い用途が中心の環境では
 `medium` へ下げてください。
 
@@ -297,7 +293,7 @@ cp -R .claude/skill-guard ~/.claude/
 フェーズ 3 以降は `docs/agents/issue-tracker.md` が要ります。これは
 `/mattpocock-skills:setup-matt-pocock-skills` が作ります。
 
-`archify`（アーキテクチャ図の生成）は約 27 MB あるため `.gitignore` で除外し、
+`archify`（アーキテクチャ図の生成）は約 25 MB あるため `.gitignore` で除外し、
 上のコピーには含まれません。
 
 `ax` は外部の CLI に依存します。`curl -fsSL https://ax.yusuke.run/install | sh` で
