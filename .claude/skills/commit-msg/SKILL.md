@@ -21,7 +21,6 @@ description: Use when the user runs /commit-msg, or asks to turn a Japanese desc
    - `refactor`: 挙動を変えないコードの整理・改善
    - `chore`: ビルド・依存・CI など機能に影響しない雑務
 3. summary は命令形(imperative mood)の英語にする。
-   - 例: 「ログイン機能を追加した」→ "add login functionality"
 4. 英語のコミットメッセージを次の形式で出力する。
 
 ```
@@ -57,7 +56,6 @@ description: Use when the user runs /commit-msg, or asks to turn a Japanese desc
 - summary は50文字以内。短く簡潔に。
 - details は**最大3つ**。1つも不要なら summary のみで出力する。重要度の高い順に並べ、3つに収まらない変更は上位3件へ集約する。
 - 各 detail は1行。命令形の英語で短く書く。
-- summary と details の間に空行を1行入れる(git が本文として扱うため)。
 - 出力は英語ブロックと日本語ブロックの2つのみ。前置き・説明・確認や、ブロックを指すラベルは付けない。
 - 入力が曖昧でも、最も妥当な prefix を選んで断定的に出力する。
 
