@@ -273,6 +273,7 @@ cp -R .claude/skill-guard ~/.claude/
 - `ax` — HTML の取得と構造化抽出を `ax` CLI で行う
 - `commit-msg` — 変更内容の日本語説明から Conventional Commits のメッセージを作る
 - `dev-workflow` — 理解から実装、コードレビューまで人手の確認を挟んで進める
+- `edit-blog` — yomiyasu を通したブログ原稿を、著者がこれまで手で直してきた書き方に合わせて直す。形だけでは決められない直しは候補の一覧にする
 - `en-comment` — 日本語をプログラミング用の英語コメントへ訳す
 - `env-audit` — ローカルとリポジトリの差分を反映し、不要なキャッシュを掃除する
 - `pair` — 開発者が手を動かす前提でペアプログラミングの相方を務める
@@ -285,9 +286,9 @@ cp -R .claude/skill-guard ~/.claude/
 - `software-guide` — ソフトウェアの入門ガイドと図解を、一次情報の調査から作る
 - `spec-doc` — 調査結果のディレクトリから要件定義書・基本設計書・実装計画の 3 文書を作る
 
-`dev-workflow`、`env-audit`、`skill-install`、`skill-update`、`software-compare`、
+`dev-workflow`、`edit-blog`、`env-audit`、`skill-install`、`skill-update`、`software-compare`、
 `software-guide`、`spec-doc` は `disable-model-invocation: true` で、`/dev-workflow` や
-`/software-guide <ソフトウェア名>`、`/software-compare <名前> <名前>`、`/spec-doc <ディレクトリ>`、
+`/edit-blog <原稿のパス>`、`/software-guide <ソフトウェア名>`、`/software-compare <名前> <名前>`、`/spec-doc <ディレクトリ>`、
 `/env-audit`、`/skill-install <配布元>`、`/skill-update [名前]` のように
 明示的に呼んだときだけ動きます。
 
@@ -299,6 +300,9 @@ cp -R .claude/skill-guard ~/.claude/
 
 `archify`（アーキテクチャ図の生成）は約 25 MB あるため `.gitignore` で除外し、
 上のコピーには含まれません。
+
+`edit-blog` の例（`SKILL.md` の作例、`references/tendencies.md`、`references/examples.md`）は、どれも架空の記事の文です。
+著者のブログ原稿の文はそのまま使っていないため、`.gitignore` で除外せずに含めています。
 
 `ax` は外部の CLI に依存します。`curl -fsSL https://ax.yusuke.run/install | sh` で
 `~/.local/bin` へ入り、PATH は手順 4 の `.zshenv` が通します。
@@ -503,7 +507,7 @@ npx -y skills add tt-a1i/archify --skill archify --agent claude-code --global --
 `--copy` を外すと実体は `~/.agents/skills/` へ置かれ、`~/.claude/skills/archify` は
 そこへのシンボリックリンクになります。手元は `ax` と同じく実体で持っています。
 
-残る `commit-msg`、`dev-workflow`、`en-comment`、`env-audit`、`pair`、`pptx-slides`、
+残る `commit-msg`、`dev-workflow`、`edit-blog`、`en-comment`、`env-audit`、`pair`、`pptx-slides`、
 `refine-doc`、`research-plan`、`skill-install`、`skill-update`、`software-compare`、`software-guide`、
 `spec-doc` は自作で、配布元はありません。
 
