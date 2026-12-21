@@ -20,9 +20,9 @@ disable-model-invocation: true
 
 この skill の `research-plan.md` を読む。`{{NAME}}` は対象、`{{OUT_DIR}}` は出力先の絶対パス、`{{DATE}}` は今日の日付に読み替える。
 
-`imozuru:imozuru` を起動し、その手順どおり原文を集める。置き場は `<出力先>/research/` にする。調査の論点は、`research-plan.md` の「調べる項目」から作る。
+`imozuru:imozuru` を起動し、その手順どおり原文を集めて Gear 3 まで進める。`frontier.py init` に `--gear 2 --insight-requested` を付けて始め、原文の収集が飽和したら確認を待たずに Gear 3 へ上げる。置き場は `<出力先>/research/` にする。調査の論点は、`research-plan.md` の「調べる項目」から作る。
 
-imozuru が `digest.html` と `report.html` を作って止めたら、続けて `research-plan.md` に従って `research-notes.md` を出力先に書く。imozuru がユーザーに返す報告と「感覚と合った？」の問いは、ステップ 6 の報告にまとめる。`research-notes.md` ができたらこのステップは完了。
+imozuru が止まったら、続けて `research-plan.md` に従って `research-notes.md` を出力先に書く。止まる地点は 2 つある。Gear 3 を閉じたとき（`audit.py verdict` が `PASS` か `PASS_WITH_DISCLOSURE` を返し、`view.html` ができたとき）は、`article.md` と台帳の照合済みの事実を根拠に使う。予算の天井で Gear 3 へ上がれなかったときは、上がれなかった理由と残った論点を `research-notes.md` に書く。imozuru がユーザーに返す報告と「感覚と合った？」の問いは、ステップ 6 の報告にまとめる。`research-notes.md` ができたらこのステップは完了。
 
 ## 2. 図解画像を作る
 

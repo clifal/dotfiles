@@ -29,11 +29,11 @@ research/<topic>/plan.md に従って imozuru で調べて
 
 ## 調査深度の定義
 
-依頼書の「調査深度」欄で 1 つ選ぶ。
+依頼書の「調査深度」欄で 1 つ選ぶ。深度ごとに imozuru のギアも決まる。
 
-- **quick** — 各主張に出典 URL を付ける。格付けも検証もしない。前提を素早く掴みたいとき。
-- **standard** — quick に加えて、各出典を Tier 1 / Tier 2 に格付けし、一次ソース比率を method.md に書く。既定値。
-- **deep** — standard に加えて、別のエージェントに本文だけ（出典一覧を渡さずに）検証させ、出典を独立に取り直させる。一致数・修正数・裏が取れなかった項目を method.md に残す。設計判断や外部公開の根拠にするとき。
+- **quick** — 各主張に出典 URL を付ける。格付けも検証もしない。imozuru は Gear 1 で始める。前提を素早く掴みたいとき。
+- **standard** — quick に加えて、各出典を Tier 1 / Tier 2 に格付けし、一次ソース比率を method.md に書く。imozuru は Gear 2 で止め、Gear 3 へは上げない。
+- **deep** — standard に加えて、imozuru を Gear 3 まで進める。さらに別のエージェントに本文だけ（出典一覧を渡さずに）検証させ、出典を独立に取り直させる。一致数・修正数・裏が取れなかった項目を method.md に残す。既定値。前提を素早く掴むだけなら quick か standard に下げる。
 
 ---
 
@@ -177,7 +177,8 @@ research/<topic>/plan.md に従って imozuru で調べて
 
 - この依頼書を最初に通読する
 - `imozuru:imozuru` を起動し、その手順どおり原文を集める。置き場は `research/<topic>/`、問いは 1 章の目的にする。調査の論点は 5 章の RQ から作り、imozuru の論点の数に収まらなければ近い RQ を束ねる
-- imozuru が `digest.html` と `report.html` を作って止めたら、続けて `research/FINDINGS_TEMPLATE.md` を読み、8 章とその規約に沿って `research/<topic>/findings.md`、`research/<topic>/method.md`、`research/<topic>/unresolved.md` に書き出す。imozuru がユーザーに返す報告と「感覚と合った？」の問いは、3 つのファイルを書いてから返す
+- imozuru のギアはメタの調査深度で決める。quick は Gear 1 で始める。standard は `frontier.py init` に `--gear 2 --no-auto-gear3` を付けて始める。deep は `--gear 2 --insight-requested` を付けて始め、原文の収集が飽和したら確認を待たずに Gear 3 へ上げる
+- imozuru が止まったら（quick と standard は `digest.html` と `report.html` ができたとき、deep は `audit.py verdict` が `PASS` か `PASS_WITH_DISCLOSURE` を返して `view.html` ができたとき、または予算の天井で Gear 3 へ上がれずに止まったとき）、続けて `research/FINDINGS_TEMPLATE.md` を読み、8 章とその規約に沿って `research/<topic>/findings.md`、`research/<topic>/method.md`、`research/<topic>/unresolved.md` に書き出す。Gear 3 を閉じたときは、`article.md` と台帳の照合済みの事実を根拠に使う。Gear 3 へ上がれなかったときは、残った論点を unresolved.md に書く。imozuru がユーザーに返す報告と「感覚と合った？」の問いは、3 つのファイルを書いてから返す
 - 根拠は 7 章の Tier 1 と Tier 2 から取る。`sources/` に原文が無い事実は、一次情報を直接開いて確かめる
 - 9 章の完了条件を自分で照合してから終了する
 - 依頼書の記述と実際の状況が食い違う場合は、勝手に解釈を変えず、unresolved.md に記録する

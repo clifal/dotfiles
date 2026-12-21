@@ -54,6 +54,7 @@ imozuru が原文を集めて止めたあと、`research/<topic>/findings.md` �
 - 依頼者に判断を仰いだ事項と決定日
 - standard 以上: Tier ごとの出典の件数と一次ソース比率
 - deep: 検証の方法、件数（検証・一致・修正・裏が取れず）、修正した箇所の前後、裏が取れなかった項目の扱い
+- deep: imozuru の最終判定（`audit.py verdict` の結果）と監査の保証強度。Gear 3 へ上がれなかったときは、その理由
 - 調査方法そのものの制約（取得手段の制限、数え方の限界）を、unresolved.md と同じ 3 点で
 
 ## 未解決（unresolved.md）の規約
