@@ -236,7 +236,7 @@ cp -R .claude/skill-guard ~/.claude/
 
 `skillOverrides` では `consulting-pptx-skill` を `"user-invocable-only"` にしています。
 `/` からの明示的な呼び出しだけに限定する指定です。このスキルは `pptx-slides` がファイルとして
-読む規約と検査の置き場なので、自動起動すると「スライドにして」で `pptx-slides` と取り合います。
+読む規約と検査の置き場です。スライドは `/pptx-slides` で作るので、自動では起動させません。
 ほかに自動起動させたくないスキルがあれば、同じく `"<スキル名>": "user-invocable-only"` を
 足します。この指定が効くのはローカルスキルだけで、プラグインとして導入したスキルでは
 無視されます。
@@ -282,8 +282,8 @@ cp -R .claude/skill-guard ~/.claude/
 - `software-guide` — ソフトウェアの入門ガイドと図解を、一次情報の調査から作る
 - `spec-doc` — 調査結果のディレクトリから要件定義書・基本設計書・実装計画の 3 文書を作る
 
-`dev-workflow`、`edit-blog`、`env-audit`、`skill-install`、`skill-update`、`software-compare`、
-`software-guide`、`spec-doc` は `disable-model-invocation: true` で、`/dev-workflow` や
+`dev-workflow`、`edit-blog`、`en-comment`、`env-audit`、`pair`、`pptx-slides`、`skill-install`、
+`skill-update`、`software-compare`、`software-guide`、`spec-doc` は `disable-model-invocation: true` で、`/dev-workflow` や
 `/edit-blog <原稿のパス>`、`/software-guide <ソフトウェア名>`、`/software-compare <名前> <名前>`、`/spec-doc <ディレクトリ>`、
 `/env-audit`、`/skill-install <配布元>`、`/skill-update [名前]` のように
 明示的に呼んだときだけ動きます。

@@ -42,7 +42,9 @@ At each gate, append one line to the `## Log` naming what was decided, and set `
 
 ## Finishing an artifact
 
-An artifact written in Japanese gets a yomiyasu pass before its gate: call the Skill tool for `yomiyasu:yomiyasu` (`/yomiyasu:yomiyasu`) with the file path, `--full`, and `--domain tech`. Write its rewritten body back to the file.
+An artifact written in Japanese gets a yomiyasu pass before its gate. Copy the file to the scratchpad, then call the Skill tool for `yomiyasu:yomiyasu` (`/yomiyasu:yomiyasu`) with the file path and `--full`, say it is a technical document, and ask it to update the file in place.
+
+yomiyasu's checks (`run`, `verify`) read by path only files inside the current directory with no dot-folder on the way, so the scratchpad copy goes in on stdin as the original: `run --source - --final <path> … < <copy>`, then `verify --final <path>`.
 
 Judge each change rather than accepting it wholesale. A term the spec fixed, or a list that is flat because the items are genuinely parallel, stays as it is.
 
@@ -62,4 +64,6 @@ Before starting anything, look for existing `docs/dev-workflow/*/state.md`. If a
 
 The namespaced form always resolves. A bare `/grill-with-docs` also works while no local skill shares the name.
 
-From phase 3 on, those skills need `docs/agents/issue-tracker.md`. If it is missing, hand off `/mattpocock-skills:setup-matt-pocock-skills` first.
+`pair` is a local skill and user-invoked too: hand it off as `/pair`.
+
+From phase 3 on, the plugin's skills need `docs/agents/issue-tracker.md`. If it is missing, hand off `/mattpocock-skills:setup-matt-pocock-skills` first.

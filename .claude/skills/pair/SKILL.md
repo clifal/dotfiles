@@ -1,6 +1,7 @@
 ---
 name: pair
 description: Pair program on a spec or set of tickets with the developer at the keyboard. Use when the developer wants to write the code themselves and have Claude navigate, coach, or review beat by beat, or says "ペアプロ" / "pair".
+disable-model-invocation: true
 ---
 
 # Pair Programming

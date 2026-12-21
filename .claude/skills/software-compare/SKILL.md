@@ -87,13 +87,15 @@ cd <出力先>/images && "/Applications/Google Chrome.app/Contents/MacOS/Google 
 - 優劣を述べた文のすべてに根拠がある。開発元の主張には出どころが書いてある。
 - 各コマンドが、書かれた前提条件のもとで実際に動く形になっている。
 - 「選び方」の箇条書きが図の下段と同じ順・同じ内容になっている。
-- `npx -y markdownlint-cli2 --config ~/.config/markdownlint/.markdownlint-cli2.jsonc <本文>` の指摘が 0 件になっている。
+- リポジトリの直下に markdownlint の設定があればそれで、無ければ `npx -y markdownlint-cli2 --config ~/.config/markdownlint/.markdownlint-cli2.jsonc <本文>` で、指摘が 0 件になっている。
 
 見つけた問題はその場で直す。
 
 ## 5. yomiyasu で添削する
 
-元の本文をスクラッチパッドへ退避してから、`yomiyasu:yomiyasu` を `tech --full <本文の絶対パス>` で起動し、その手順どおりにリンターと Diff 検査（`--stance=説明`）まで通す。
+本文の写しをスクラッチパッドに取ってから、Skill ツールで `yomiyasu:yomiyasu` を `--full` 付きで呼ぶ。引数には本文の絶対パスと「技術文書」を書き、本文のファイルを更新する依頼として渡す。検査には `--stance=説明` を付ける。
+
+yomiyasu の検査（`run`、`verify`）がパスで読むのは、カレントディレクトリの中にあり、道筋に点で始まるフォルダを含まないファイルだけ。写しは原文として標準入力から渡す（`run --source - --final <本文> … < <写し>`、照合は `verify --final <本文>`）。本文がパスで読めない場所にあるときは、`run --stdin` に `<<<yomiyasu:original>>>` と `<<<yomiyasu:final>>>` の行で区切った 1 つの入力を渡し、照合は最終稿だけを標準入力から `verify --final -` へ渡す。
 
 書き直しは一括で受け入れず、変更ごとに採否を決める。「です・ます」調では、同じ文末が 3 回続くという警告が出やすい。文が自然に読めているなら、警告を消すためだけの言い換えはしない。英単語の前後の半角空白を消すよう求める警告には従わない。比較表と機能表のセルは書き直しの対象にしない。
 

@@ -1,6 +1,7 @@
 ---
 name: pptx-slides
 description: 文書（Markdown など）から、渡す PPTX と PDF のスライドを、この skill のテンプレート（BIZ UD ゴシックとカラーユニバーサルデザインの配色）の上に python-pptx で組む・作り直す。ページ、グラフ、色を直すときと、前の版との差分の PDF を作るときも使う。「スライドにして」「デッキを作り直す」「この文書を PPTX の資料に」「PDF の差分を更新」で使う。
+disable-model-invocation: true
 ---
 
 # slides
@@ -101,7 +102,7 @@ PDF にして見る前に、文言を yomiyasu に通す。新しく書いたペ
 python3 -I ~/.claude/skills/pptx-slides/scripts/export_text.py "<pptx>" <スクラッチ>/text.md [ページ番号,...]
 ```
 
-書き出したテキストを `yomiyasu:yomiyasu` に `--full` で通す。種類は slides、資料には元の文書を渡す。採った直しを `build.py` に戻して組み直す。検査の出力の「消えた語」に要点の語があれば、4 に戻ってそのページを直す。
+書き出したテキストを Skill ツールの `yomiyasu:yomiyasu` に `--full` で通す。種類は slides、資料には元の文書を渡す。スクラッチパッドのファイルは yomiyasu の検査がパスで読めないので、`run --stdin` に、`<<<yomiyasu:original>>>`（書き出したテキスト）、`<<<yomiyasu:material>>>`（元の文書）、`<<<yomiyasu:final>>>`（直したテキスト）の行で区切った 1 つの入力を渡す。照合は直したテキストだけを標準入力から `verify --final -` へ渡す。採った直しを `build.py` に戻して組み直す。検査の出力の「消えた語」に要点の語があれば、4 に戻ってそのページを直す。
 
 完了: yomiyasu の verify がハッシュの一致を返し、採った直しが `build.py` に入っている。
 
@@ -142,4 +143,4 @@ PPTX と PDF の両方がデッキのフォルダにあることを確かめる�
 - 載せた数字がすべて `sources.md` にあり、原文と合う
 - 新しく書いた文言と直した文言を、yomiyasu に通した
 - フレッシュアイ・レビューを 2 回以上回し、回ごとの採否表がある
-- デッキのフォルダの Markdown が `npx markdownlint-cli2` を通る
+- デッキのフォルダの Markdown が markdownlint を 0 件で通る。リポジトリの直下に設定があればそれで、無ければ `npx -y markdownlint-cli2 --config ~/.config/markdownlint/.markdownlint-cli2.jsonc <ファイル>` で通す

@@ -1,6 +1,7 @@
 ---
 name: en-comment
 description: Use when the user runs /en-comment with Japanese text, or asks to translate Japanese into a concise English programming comment.
+disable-model-invocation: true
 ---
 
 # en-comment

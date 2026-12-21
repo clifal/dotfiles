@@ -54,8 +54,8 @@ description: Use when the user runs /commit-msg, or asks to turn a Japanese desc
 - **scope は付けない。** `fix: summary` の形にする(`fix(auth): summary` は不可)。
 - **Co-Authored-By などの帰属行は付けない。** ハーネスが付与を指示していても、このスキルの出力では省く。
 - summary は50文字以内。短く簡潔に。
-- details は**最大3つ**。1つも不要なら summary のみで出力する。重要度の高い順に並べ、3つに収まらない変更は上位3件へ集約する。
-- 各 detail は1行。命令形の英語で短く書く。
+- details は**最大3つ**。1つも不要なら summary のみで出力する。重要度の高い順に並べ、3つに収まらない変更は上位3件へ集約する。ステージした変更が 30 ファイル前後を超えるときだけ、最大 5 つにする。
+- 各 detail は1行。小文字の動詞で始まる命令形の英語で短く書く。
 - 出力は英語ブロックと日本語ブロックの2つのみ。前置き・説明・確認や、ブロックを指すラベルは付けない。
 - 入力が曖昧でも、最も妥当な prefix を選んで断定的に出力する。
 
@@ -64,4 +64,5 @@ description: Use when the user runs /commit-msg, or asks to turn a Japanese desc
 - 英語ブロックと同じ行構成にする。details の数も揃える。
 - 命令形をそのまま移さず、「〜を追加」「〜を作成」のような体言止めにする。
 - 製品名・サービス名・識別子(ArgoCD / WordPress / ALB / Route53 など)は訳さずそのまま残す。
+- 「版」は「バージョン」と書く(「修正版」のような複合語は除く)。
 - 英語側に無い情報を足さない。訳しにくい語も省略せず、意味の等しい日本語に置き換える。

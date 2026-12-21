@@ -20,7 +20,13 @@ Feed it `3-plan.md` and the ticket list.
 
 ## Pair programming
 
-Call the Skill tool for `pair`. The user writes the code; you navigate against the spec and tickets.
+Hand off:
+
+```text
+/pair
+```
+
+The user writes the code; you navigate against the spec and tickets.
 
 ## Either way
 

@@ -38,6 +38,8 @@ cp <path> "<scratch>/$(basename <path>).orig"
 
 ファイルが2つ以上あるときは、1ファイルにつき1つ Agent tool（`general-purpose`）を起動する。ファイルが1つのときは自分で進める。
 
+Agent の `effort` には、動かすモデルが Opus なら `high`、Fable なら `low` を渡す。指定しないとセッションの effort を引き継ぎ、報告を書く前に 1 回の出力の上限を使い切って止まることがある。
+
 各サブエージェントへ渡すもの:
 
 - 選ばれたモード（`compress` か `keep`）と、その帯
@@ -92,7 +94,19 @@ compress では `OVER`（90%超）はまだ削り、`UNDER`（85%未満）は落
 
 ## 6. yomiyasu
 
-担当ファイルが判定を通ったら、Skill tool で `yomiyasu:yomiyasu`（`/yomiyasu:yomiyasu`）を、そのファイル1本を対象に `--full` 付きで呼ぶ。技術文書なら `--domain tech` も付ける。返ってきた「書き直した本文」をファイルへ書き戻す。
+担当ファイルが判定を通ったら、今の本文を写す。yomiyasu の検査で原文として渡す。
+
+```sh
+cp <path> "<scratch>/$(basename <path>).pre-yomiyasu"
+```
+
+続けて Skill tool で `yomiyasu:yomiyasu`（`/yomiyasu:yomiyasu`）を、そのファイル1本を対象に `--full` 付きで呼び、原文のファイルを更新する依頼として渡す。技術文書なら引数に「技術文書」と書き添え、文書の種類が分かれば `--doc-type <種類>`（`manual`、`article` など）も付ける。
+
+yomiyasu の検査（`run`、`verify`）がパスで読むのは、カレントディレクトリの中にあり、道筋に点で始まるフォルダ（`.claude/` など）を含まないファイルだけ。入力は次の形で渡す。
+
+- そのように読めるファイル: 原文は標準入力から渡す。`run --source - --final <path> … < "<scratch>/<name>.pre-yomiyasu"`、照合は `verify --final <path>`
+- それ以外のファイル: `run --stdin` に、`<<<yomiyasu:original>>>`（写しの本文）と `<<<yomiyasu:final>>>`（最終稿）の行で区切った 1 つの入力を渡し、最終稿をファイルへ書き戻す。照合は最終稿だけを標準入力から `verify --final -` へ渡す
+- verify が「記録が複数」で止まったら、`--run-id <今回の run ID>` で絞る
 
 書き戻したら、ステップ5の `compare` と `verify` をもう一度かける。yomiyasu が保持域を変えていたら元の字面へ戻す。帯を外れたらステップ4へ戻り、yomiyasu の書き直しと帯の両方が立つところまで回す。
 

@@ -99,6 +99,7 @@ rules:
 
 - プラグイン
   - `SKILL_GUARD_TOKEN=<token> claude plugin update <id> --scope <scope>` を、控えた scope ごとに実行する
+  - project スコープは、`claude plugin list --json` の `projectPath` のフォルダへ移ってから実行する
 - git の skill
   - `SKILL_GUARD_TOKEN=<token> git -C <dir> merge --ff-only <SHA>` を実行する
   - fast-forward できなければ止めて報告する
