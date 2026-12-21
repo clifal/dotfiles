@@ -221,7 +221,7 @@ cp -R .claude/skill-guard ~/.claude/
 作る依頼書も imozuru で調べるよう指定します。原文の置き場は既定で
 `~/research/<話題>/` ですが、この 3 つのスキルでは出力先の中に置きます。
 調査結果の `findings.md` と `research-notes.md` には、一次情報源で確かめた事実だけを
-書きます。imozuru の description は長く、常時コンテキストを約 620 トークン占めます。
+書きます。imozuru の description は長く、常時コンテキストを約 730 トークン占めます。
 
 `show-me` は、話題を図やコードの骨組み、HTML のページで説明するスキルのプラグインで、
 `extraKnownMarketplaces` に登録した `humanlayer/skills` から入ります。
@@ -256,10 +256,6 @@ cp -R .claude/skill-guard ~/.claude/
 `model` は `opus[1m]` です。最新の Opus へ追従する別名 `opus` に、
 100 万トークンのコンテキストを使う指定 `[1m]` を付けています。`switchModelsOnFlag` は `false` で、
 長い会話でも別のモデルへ自動で切り替わりません。
-
-`advisorModel` は `fable` です。Advisor ツールが助言を求める先のモデルで、
-`/advisor` から選ぶとこの値に入ります。`model` とは別に持つので、本体を変えずに
-相談先だけを切り替えられます。
 
 `model`、`effortLevel`、`modelSettings` で指定するモデルごとの `effortLevel` は環境ごとに
 決めるため、`/env-audit` もリポジトリへ反映しません。`effortLevel` は値を上げるほど推論にかける
@@ -298,7 +294,7 @@ cp -R .claude/skill-guard ~/.claude/
 フェーズ 3 以降は `docs/agents/issue-tracker.md` が要ります。これは
 `/mattpocock-skills:setup-matt-pocock-skills` が作ります。
 
-`archify`（アーキテクチャ図の生成）は約 25 MB あるため `.gitignore` で除外し、
+`archify`（アーキテクチャ図の生成）は約 31 MB あるため `.gitignore` で除外し、
 上のコピーには含まれません。
 
 `edit-blog` の例（`SKILL.md` の作例、`references/tendencies.md`、`references/examples.md`）は、どれも架空の記事の文です。
