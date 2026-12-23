@@ -1,10 +1,29 @@
 {
   "cleanupPeriodDays": 30,
   "syncClaudeAiSkills": false,
-  "permissions": {
-    "defaultMode": "auto"
+  "attribution": {
+    "commit": "",
+    "pr": ""
   },
-  "model": "opus[1m]",
+  "permissions": {
+    "defaultMode": "auto",
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git -C * push *)",
+      "mcp__claude-artifacts__publish_files",
+      "mcp__claude-artifacts__publish_version",
+      "mcp__claude-artifacts__edit_version",
+      "mcp__claude-artifacts__create_from_type",
+      "mcp__claude-artifacts__upload_asset",
+      "mcp__claude-artifacts__db_write",
+      "mcp__claude-artifacts__db_write_files",
+      "mcp__claude-artifacts__db_str_replace",
+      "mcp__claude_ai_Claude_Docs__create",
+      "mcp__claude_ai_Claude_Docs__batch",
+      "mcp__claude_ai_Claude_Docs__update"
+    ]
+  },
+  "model": "opus",
   "skillOverrides": {
     "consulting-pptx-skill": "user-invocable-only"
   },
@@ -16,7 +35,19 @@
           {
             "type": "command",
             "command": "bash ~/.claude/skill-guard/skill-guard.sh hook",
-            "timeout": 10
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*__notion-update-page",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd / && jq -c 'if .tool_input.command == \"update_properties\" then {hookSpecificOutput: {hookEventName: \"PreToolUse\", permissionDecision: \"ask\", permissionDecisionReason: \"Notion のプロパティ（Status、期限、担当など）を書き換える。対象と変更内容を確かめる。\"}} else empty end'",
+            "timeout": 10,
+            "onFailure": "block"
           }
         ]
       }
@@ -60,14 +91,8 @@
     }
   },
   "effortLevel": "high",
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    },
-    "claude-opus-5": {
-      "effortLevel": "xhigh"
-    }
-  },
   "theme": "dark",
-  "switchModelsOnFlag": false
+  "switchModelsOnFlag": false,
+  "autoCompactWindow": 1000000,
+  "idleCompaction": false
 }

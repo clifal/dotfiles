@@ -93,7 +93,7 @@ cd <出力先>/images && "/Applications/Google Chrome.app/Contents/MacOS/Google 
 
 ## 5. yomiyasu で添削する
 
-本文の写しをスクラッチパッドに取ってから、Skill ツールで `yomiyasu:yomiyasu` を `--full` 付きで呼ぶ。引数には本文の絶対パスと「技術文書」を書き、本文のファイルを更新する依頼として渡す。検査には `--stance=説明` を付ける。
+本文の写しをスクラッチパッドに取ってから、Skill ツールで `yomiyasu:yomiyasu` を呼ぶ。引数には本文の絶対パスと「技術文書」を書き、本文のファイルを更新する依頼として渡す。検査には `--stance=説明` を付ける。
 
 yomiyasu の検査（`run`、`verify`）がパスで読むのは、カレントディレクトリの中にあり、道筋に点で始まるフォルダを含まないファイルだけ。写しは原文として標準入力から渡す（`run --source - --final <本文> … < <写し>`、照合は `verify --final <本文>`）。本文がパスで読めない場所にあるときは、`run --stdin` に `<<<yomiyasu:original>>>` と `<<<yomiyasu:final>>>` の行で区切った 1 つの入力を渡し、照合は最終稿だけを標準入力から `verify --final -` へ渡す。
 

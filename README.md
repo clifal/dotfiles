@@ -210,7 +210,7 @@ cp -R .claude/skill-guard ~/.claude/
 
 `yomiyasu` は日本語の文章を読みやすく書き直すスキルのプラグインで、
 `extraKnownMarketplaces` に登録した `nanaism/yomiyasu` から入ります。`CLAUDE.md` は
-文章を書くときに `yomiyasu:yomiyasu` を `--full` 付きで使うよう指示しており、
+文章を書くときに `yomiyasu:yomiyasu` を使うよう指示しており、
 `refine-doc`、`dev-workflow`、`pptx-slides`、`software-compare`、`software-guide` も
 文章の推敲に使います。
 
@@ -253,9 +253,29 @@ cp -R .claude/skill-guard ~/.claude/
 進めます。共有マシンや業務用の環境へそのまま持ち込む場合は、この項目を
 外すか `default` へ戻してください。
 
-`model` は `opus[1m]` です。最新の Opus へ追従する別名 `opus` に、
-100 万トークンのコンテキストを使う指定 `[1m]` を付けています。`switchModelsOnFlag` は `false` で、
+`permissions.ask` には `auto` でも実行前に確認を出す操作を書いています。対象は
+`git push` と、`claude-artifacts` や Claude Docs で公開や編集をするツールです。
+手元の内容が外へ出る操作なので、自動の判定に任せません。`git push` のルールが
+一致するのは `git push` と `git -C <パス> push` の形だけです。
+
+Notion のページのプロパティを変えるときも確認を出します。`ask` にツール名を書くと
+本文の更新でも確認が出るため、プロパティの変更は `hooks` の PreToolUse フックで
+見分けています。フックは `notion-update-page` の入力を読み、`update_properties` の
+ときだけ確認を求めます。入力を読めないときは、`onFailure` の `block` により
+実行を止めます。
+
+`model` は `opus` です。最新の Opus へ追従する別名で、コンテキストは標準で
+100 万トークンです。`switchModelsOnFlag` は `false` で、
 長い会話でも別のモデルへ自動で切り替わりません。
+
+`autoCompactWindow` は `1000000` です。1M のコンテキストを持つモデルの既定では約 367K トークンで
+自動コンパクトが走りますが、この値では約 967K トークンまで延びます。会話が長くなるほど
+1 回ごとの送信量と利用枠の消費は増えます。`/autocompact` でモデルごとに保存した値があれば、
+そちらが優先されます。
+
+`idleCompaction` は `false` です。約 1 時間放置した長い会話のコンパクトと、再開時の自動要約を
+止めます。放置のあとはプロンプトキャッシュが切れているため、次の発言で会話全体が
+読み込み直されます。
 
 `model`、`effortLevel`、`modelSettings` で指定するモデルごとの `effortLevel` は環境ごとに
 決めるため、`/env-audit` もリポジトリへ反映しません。`effortLevel` は値を上げるほど推論にかける
@@ -294,7 +314,7 @@ cp -R .claude/skill-guard ~/.claude/
 フェーズ 3 以降は `docs/agents/issue-tracker.md` が要ります。これは
 `/mattpocock-skills:setup-matt-pocock-skills` が作ります。
 
-`archify`（アーキテクチャ図の生成）は約 31 MB あるため `.gitignore` で除外し、
+`archify`（アーキテクチャ図の生成）は約 28 MB あるため `.gitignore` で除外し、
 上のコピーには含まれません。
 
 `edit-blog` の例（`SKILL.md` の作例、`references/tendencies.md`、`references/examples.md`）は、どれも架空の記事の文です。
@@ -322,7 +342,7 @@ BLOCK になります。
 baseline は検査した中身と SkillSpector のバージョンに紐づく
 マシンごとの判断なので、`.gitignore` で除外しています。
 
-`settings.json` の `hooks` にある PreToolUse フックは、Claude Code が検査を通さずに
+`settings.json` の `hooks` にある `Bash` の PreToolUse フックは、Claude Code が検査を通さずに
 `claude plugin install` や `claude plugin update`、`skills add`、`~/.claude/skills` への
 `git clone` などを実行しようとすると止めます。止めるのは Claude Code が実行するコマンドだけで、
 ターミナルで直接打ったコマンドは止まりません。検査とフックの本体は

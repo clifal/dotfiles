@@ -8,7 +8,7 @@
 
 3. Write `7-code-review.md`: each finding, its axis, and what it resolved to — fixed, deferred to a ticket, or dismissed with a reason.
 
-4. Fix what you agreed to fix, then re-run the review until both axes come back clean.
+4. Fix what you agreed to fix, then re-run the review once. Two rounds is the cap: if the second still has findings, record them in `7-code-review.md` and ask the user whether to run another.
 
 5. Give `7-code-review.md` the yomiyasu pass — see **Finishing an artifact** in `SKILL.md`.
 

@@ -267,7 +267,11 @@ cmd_verify() {
 cmd_hook() {
   local input cmd cwd
   input=$(cat)
-  cmd=$(jq -r '.tool_input.command // empty' <<<"$input")
+  # jq は mise の shim で、未信頼の mise 設定がある場所では失敗する
+  cd / || exit 2
+  # コマンドを読み取れなければ検査できないので、通さずに止める
+  cmd=$(jq -r '.tool_input.command // empty' <<<"$input") \
+    || { echo "skill-guard: フックの入力を jq で読めない" >&2; exit 2; }
   cwd=$(jq -r '.cwd // empty' <<<"$input")
   [ -n "$cmd" ] || exit 0
 

@@ -42,7 +42,7 @@ At each gate, append one line to the `## Log` naming what was decided, and set `
 
 ## Finishing an artifact
 
-An artifact written in Japanese gets a yomiyasu pass before its gate. Copy the file to the scratchpad, then call the Skill tool for `yomiyasu:yomiyasu` (`/yomiyasu:yomiyasu`) with the file path and `--full`, say it is a technical document, and ask it to update the file in place.
+An artifact written in Japanese gets a yomiyasu pass before its gate. Copy the file to the scratchpad, then call the Skill tool for `yomiyasu:yomiyasu` (`/yomiyasu:yomiyasu`) with the file path, say it is a technical document, and ask it to update the file in place.
 
 yomiyasu's checks (`run`, `verify`) read by path only files inside the current directory with no dot-folder on the way, so the scratchpad copy goes in on stdin as the original: `run --source - --final <path> … < <copy>`, then `verify --final <path>`.
 
@@ -58,7 +58,7 @@ Before starting anything, look for existing `docs/dev-workflow/*/state.md`. If a
 
 `grill-with-docs`, `to-spec`, `to-tickets`, and `implement` come from the `mattpocock-skills` plugin, and they are user-invoked: you cannot fire them. When a phase calls for one, print the exact command on its own line, say what to feed it, and stop. Pick the work back up when the user returns.
 
-```
+```text
 /mattpocock-skills:grill-with-docs
 ```
 

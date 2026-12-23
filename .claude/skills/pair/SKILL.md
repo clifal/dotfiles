@@ -22,7 +22,7 @@ When the developer asks for code, write it in the chat as a code block for them 
 
 Before the first beat:
 
-1. Read the spec or tickets. Read `CONTEXT.md` and any `AGENTS.md` / `CLAUDE.md` in the area, so the vocabulary in your beats is the project's own.
+1. Read the spec or tickets. Read `GLOSSARY.md` and any `AGENTS.md` / `CLAUDE.md` in the area, so the vocabulary in your beats is the project's own.
 2. Explore the code the work touches, and name the seams the change crosses.
 3. Break the work into **beats**. One beat is one file or one point of decision — small enough that the developer writes it in a sitting, large enough to be worth naming.
 4. Show the beat list and confirm it. The developer reorders, splits, or drops beats; the list is theirs to change.
